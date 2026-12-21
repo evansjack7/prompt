@@ -33,7 +33,7 @@ export function libraryView(root: HTMLElement): () => void {
         h('small', {}, `${words} words · ~${Math.max(1, Math.round(words / 150))} min · ${new Date(s.updated).toLocaleDateString()}`),
       ),
       h('div', { class: 'card-actions' },
-        h('a', { class: 'btn primary', href: `#/prompt/${s.id}` }, '▶ Prompt'),
+        h('a', { class: 'btn', href: `#/prompt/${s.id}` }, '▶ Prompt'),
         more,
       ),
     );
@@ -62,19 +62,19 @@ export function libraryView(root: HTMLElement): () => void {
   };
 
   root.replaceChildren(
-    h('header', { class: 'bar' },
-      h('h1', { class: 'logo' }, h('span', { class: 'dot' }), 'prompt'),
-      h('div', { class: 'spacer' }),
-      h('span', { class: 'net-pill', id: 'net' }),
-      h('button', { class: 'icon', 'aria-label': 'Settings', onclick: () => openSettings() }, '⚙'),
-    ),
     h('main', { class: 'lib' },
+      h('div', { class: 'lib-top' },
+        h('span', { class: 'net-pill', id: 'net' }),
+        h('button', { class: 'icon', 'aria-label': 'Settings', onclick: () => openSettings() }, '⚙'),
+      ),
+      h('h1', { class: 'wordmark' }, 'prompt'),
       h('div', { class: 'lib-actions' },
-        h('button', { class: 'btn primary', onclick: newScript }, '+ New script'),
+        h('button', { class: 'btn primary', onclick: newScript }, 'New script'),
         h('button', { class: 'btn', onclick: pasteNew }, 'Paste as new'),
         h('button', { class: 'btn', onclick: importFile }, 'Import file'),
       ),
       list,
+      h('footer', { class: 'lib-foot' }, h('a', { href: '/' }, 'work.unionunion.org')),
     ),
   );
   const net = root.querySelector('#net')!;
