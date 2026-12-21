@@ -63,7 +63,7 @@ export function libraryView(root: HTMLElement): () => void {
 
   root.replaceChildren(
     h('header', { class: 'bar' },
-      h('h1', { class: 'logo' }, h('span', { class: 'dot' }), 'SpotPrompt'),
+      h('h1', { class: 'logo' }, h('span', { class: 'dot' }), 'prompt'),
       h('div', { class: 'spacer' }),
       h('span', { class: 'net-pill', id: 'net' }),
       h('button', { class: 'icon', 'aria-label': 'Settings', onclick: () => openSettings() }, '⚙'),

@@ -17,9 +17,9 @@ export const VOSK_MODELS: VoskModelInfo[] = [
 
 /** Same-origin URL a user-imported model archive is served from (via the service worker cache). */
 export const IMPORTED_MODEL_URL = new URL('vosk-model/imported-model.tar.gz', document.baseURI).href;
-export const IMPORTED_MODEL_CACHE = 'spotprompt-vosk-import';
+export const IMPORTED_MODEL_CACHE = 'prompt-vosk-import';
 
-const READY_KEY = 'spotprompt.voskReady:';
+const READY_KEY = 'prompt.voskReady:';
 
 export function modelUrlFor(id: string): string {
   if (id === 'imported') return IMPORTED_MODEL_URL;

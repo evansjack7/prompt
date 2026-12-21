@@ -1,17 +1,23 @@
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-// BASE lets the GitHub Pages build live under /<repo>/; default is relative.
+// Served at work.unionunion.org/prompt/ by a Cloudflare Worker (wrangler.jsonc).
+// The build goes to dist/prompt/ so Workers static assets find each file at
+// its full path. BASE overrides the path (e.g. BASE=./ for a portable build).
+const base = process.env.BASE ?? '/prompt/';
 export default defineConfig({
-  base: process.env.BASE ?? './',
-  build: { target: 'es2022', chunkSizeWarningLimit: 7000 },
+  base,
+  build: { target: 'es2022', chunkSizeWarningLimit: 7000, outDir: base === '/prompt/' ? 'dist/prompt' : 'dist', emptyOutDir: true },
   plugins: [
     VitePWA({
       registerType: 'prompt',
+      // work.unionunion.org may sit behind Cloudflare Access; send the
+      // sign-in cookie when fetching the manifest.
+      useCredentials: true,
       includeAssets: ['icon.svg', 'icon-192.png', 'icon-512.png'],
       manifest: {
-        name: 'SpotPrompt Teleprompter',
-        short_name: 'SpotPrompt',
+        name: 'prompt',
+        short_name: 'prompt',
         description: 'Voice-tracking teleprompter that works offline',
         theme_color: '#000000',
         background_color: '#000000',
@@ -36,7 +42,7 @@ export default defineConfig({
             // user-imported model archive, stored by the app in this cache
             urlPattern: ({ url }) => url.pathname.endsWith('/vosk-model/imported-model.tar.gz'),
             handler: 'CacheOnly',
-            options: { cacheName: 'spotprompt-vosk-import' },
+            options: { cacheName: 'prompt-vosk-import' },
           },
         ],
       },

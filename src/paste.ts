@@ -1,4 +1,4 @@
-// Convert pasted rich text (Google Docs, Word, web pages) into SpotPrompt markup.
+// Convert pasted rich text (Google Docs, Word, web pages) into prompt markup.
 //   bold → **strong**   italic → *stress*   underline → _under_
 //   strike → ~~cut~~    highlight → ==hl==   headings → #
 type S = 'cut' | 'hl' | 'strong' | 'stress' | 'under';

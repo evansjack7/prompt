@@ -1,4 +1,4 @@
-// SpotPrompt script markup
+// prompt script markup
 // -----------------------------------------------------------------------------
 //   *word*        stress                 **word**     strong stress
 //   _word_        underline / lean       ==words==    highlight

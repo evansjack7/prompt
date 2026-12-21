@@ -62,8 +62,8 @@ export const DEFAULT_SETTINGS: Settings = {
   autoSpeed: 60,
 };
 
-const SCRIPTS_KEY = 'spotprompt.scripts.v1';
-const SETTINGS_KEY = 'spotprompt.settings.v1';
+const SCRIPTS_KEY = 'prompt.scripts.v1';
+const SETTINGS_KEY = 'prompt.settings.v1';
 
 function read<T>(key: string, fallback: T): T {
   try {

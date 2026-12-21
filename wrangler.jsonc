@@ -1,0 +1,18 @@
+// work.unionunion.org/prompt: the voice-tracking teleprompter.
+// Static only: Vite builds the app into dist/prompt/ and this Worker serves
+// it as assets. Deploys on push to main once the repo is connected in
+// Cloudflare (Workers > Create > Import a repository).
+{
+  "name": "prompt",
+  "compatibility_date": "2026-12-01",
+  // Runs before every deploy, so Workers Builds needs no build settings.
+  "build": { "command": "npm ci && npm test && npm run build" },
+  "assets": {
+    "directory": "./dist",
+    // /prompt -> /prompt/ ; files at their names.
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [
+    { "pattern": "work.unionunion.org/prompt*", "zone_name": "unionunion.org" }
+  ]
+}
