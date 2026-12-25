@@ -5,6 +5,9 @@ import { editorView } from './ui/editor';
 import { libraryView } from './ui/library';
 import { prompterView } from './ui/prompter';
 import { toast } from './ui/dom';
+import { applySavedTheme } from './theme';
+
+applySavedTheme();
 
 const app = document.getElementById('app')!;
 let cleanup: (() => void) | null = null;

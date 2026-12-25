@@ -1,3 +1,4 @@
+import { themeButton } from '../theme';
 import { createScript, deleteScript, listScripts, saveScript, type Script } from '../store';
 import { download, h, pickFile, toast } from './dom';
 import { openSettings } from './settings';
@@ -75,7 +76,7 @@ export function libraryView(root: HTMLElement): () => void {
         h('button', { class: 'icon', 'aria-label': 'Settings', onclick: () => openSettings() }, '⚙'),
       ),
       list,
-      h('footer', { class: 'lib-foot' }, h('a', { href: '/' }, 'work.unionunion.org')),
+      h('footer', { class: 'lib-foot' }, h('a', { href: '/work/' }, 'mandeville.unionunion.org/work'), themeButton()),
     ),
   );
   const net = root.querySelector('#net')!;

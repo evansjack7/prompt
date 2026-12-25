@@ -44,19 +44,11 @@
   --radius: 4px;
   color-scheme: light dark;
 }
+/* dark follows the shared unionunion theme choice (cookie uu-theme), or the system when nothing was chosen */
+:root[data-theme="dark"] { --uu-paper: #151821; --uu-ink: #e9e5da; --uu-muted: #8f8b82; --uu-line: #2e323d; --uu-accent: #d8735f; --uu-accent-dark: #c4604d; --uu-hover: rgba(236, 235, 230, 0.035); --panel-2: rgba(236, 235, 230, 0.06); --ok: #6fcf97; --hl: #5a4a00; color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --uu-paper: #151821;
-    --uu-ink: #e9e5da;
-    --uu-muted: #8f8b82;
-    --uu-line: #2e323d;
-    --uu-accent: #d8735f;
-    --uu-accent-dark: #c4604d;
-    --uu-hover: rgba(236, 235, 230, 0.035);
-    --panel-2: rgba(236, 235, 230, 0.06);
-    --ok: #6fcf97;
-    --hl: #5a4a00;
-  }
+  :root:not([data-theme="light"]) { --uu-paper: #151821; --uu-ink: #e9e5da; --uu-muted: #8f8b82; --uu-line: #2e323d; --uu-accent: #d8735f; --uu-accent-dark: #c4604d; --uu-hover: rgba(236, 235, 230, 0.035); --panel-2: rgba(236, 235, 230, 0.06); --ok: #6fcf97; --hl: #5a4a00; }
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
@@ -143,6 +135,8 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .more .menu button:hover { background: var(--panel-2); }
 .danger { color: var(--danger); }
 footer.lib-foot { margin-top: 3.5rem; display: flex; align-items: center; gap: .6rem; font-size: .78rem; color: var(--muted); }
+.uu-theme { margin-left: auto; font: inherit; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 3px; padding: .2em .7em; cursor: pointer; }
+.uu-theme:hover { color: var(--text); border-color: var(--muted); }
 footer.lib-foot::before { content: ""; width: 18px; height: 18px; background: var(--uu-accent); -webkit-mask: url("./seal.svg") center / contain no-repeat; mask: url("./seal.svg") center / contain no-repeat; }
 @media (max-width: 520px) {
   .card { flex-wrap: wrap; padding: .9rem .25rem; }

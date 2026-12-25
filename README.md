@@ -1,6 +1,6 @@
 # prompt
 
-At **https://work.unionunion.org/prompt/**.
+At **https://mandeville.unionunion.org/work/prompt/**.
 
 A voice-tracking teleprompter that runs on your phone, tablet or laptop and works **offline on location**.
 
@@ -11,7 +11,7 @@ A voice-tracking teleprompter that runs on your phone, tablet or laptop and work
 
 ## Install on Android
 
-1. Open https://work.unionunion.org/prompt/ in **Chrome**.
+1. Open https://mandeville.unionunion.org/work/prompt/ in **Chrome**.
 2. Menu ⋮ → **Install app** / **Add to Home screen**.
 3. Open it once while online, then **⚙ Settings → Voice tracking → Download offline model** (~40 MB, one time).
 4. Done. It now works with no signal: scripts, prompter and voice tracking all run on the device.
@@ -74,7 +74,7 @@ The screen is kept awake while prompting. Your position is remembered per script
 npm install
 npm run dev      # local dev server
 npm test         # parser + tracker tests (incl. noisy-speech simulation)
-npm run build    # production build in dist/prompt/
+npm run build    # production build in dist/work/prompt/
 ```
 
 The microphone needs HTTPS (or `localhost`).
@@ -82,21 +82,22 @@ The microphone needs HTTPS (or `localhost`).
 ### Deploying
 
 A Cloudflare Worker named `prompt` (`wrangler.jsonc`) serves the build as
-static assets at `work.unionunion.org/prompt*`, one of the tools under
-work.unionunion.org (see `REGISTRY.md` in the `unionunion` repo). Its
+static assets for `mandeville.unionunion.org/work/prompt*`, one of the tools
+under mandeville's /work (see `REGISTRY.md` in the `unionunion` repo). It has
+no route: mandeville's Worker forwards to it through a service binding. Its
 `build.command` installs, tests and builds before every deploy, so
 connecting the repo in Cloudflare (Workers & Pages → Create → Import a
 repository, production branch `main`) is all the setup there is. Push to
 `main` deploys. `npm run deploy` deploys from a laptop.
 
-Vite builds with base `/prompt/` into `dist/prompt/`, so each file sits at
+Vite builds with base `/work/prompt/` into `dist/work/prompt/`, so each file sits at
 its full URL path. `BASE=./ npm run build` makes a portable build in
 `dist/` instead.
 
 Scripts and settings live in the browser (`prompt.scripts.v1`,
-`prompt.settings.v1`). They don't carry over from the old GitHub Pages
-address, which is a different site to the browser: export scripts there
-and import them here.
+`prompt.settings.v1`). They don't carry over from an old address (GitHub
+Pages, or work.unionunion.org/prompt, now a redirect), which is a different
+site to the browser.
 
 ### Code map
 

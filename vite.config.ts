@@ -1,17 +1,18 @@
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-// Served at work.unionunion.org/prompt/ by a Cloudflare Worker (wrangler.jsonc).
-// The build goes to dist/prompt/ so Workers static assets find each file at
-// its full path. BASE overrides the path (e.g. BASE=./ for a portable build).
-const base = process.env.BASE ?? '/prompt/';
+// Served at mandeville.unionunion.org/work/prompt/ (mandeville's Worker
+// forwards /work/prompt* here through a service binding). The build goes to
+// dist<base> so Workers static assets find each file at its full path. BASE overrides the path
+// (e.g. BASE=./ for a portable build into dist/).
+const base = process.env.BASE ?? '/work/prompt/';
 export default defineConfig({
   base,
-  build: { target: 'es2022', chunkSizeWarningLimit: 7000, outDir: base === '/prompt/' ? 'dist/prompt' : 'dist', emptyOutDir: true },
+  build: { target: 'es2022', chunkSizeWarningLimit: 7000, outDir: base.startsWith('/') ? 'dist' + base : 'dist', emptyOutDir: true },
   plugins: [
     VitePWA({
       registerType: 'prompt',
-      // work.unionunion.org may sit behind Cloudflare Access; send the
+      // /work sits behind Cloudflare Access; send the
       // sign-in cookie when fetching the manifest.
       useCredentials: true,
       includeAssets: ['icon.svg', 'icon-192.png', 'icon-512.png'],
