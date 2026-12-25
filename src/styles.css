@@ -4,6 +4,10 @@
    in step with that file. The prompter itself keeps its own high-contrast
    themes: that's the tool, not the chrome. */
 /* the unionunion title face (copy of unionunion.org/brand/uu-typewriter.woff2, bundled so it works offline) */
+/* body face: Courier Prime (OFL, see unionunion.org/brand/courier-prime-OFL.txt), bundled for offline */
+@font-face { font-family: "Courier Prime"; src: url("./courier-prime-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("./courier-prime-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("./courier-prime-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face {
   font-family: "uu Typewriter";
   src: url("./uu-typewriter.woff2") format("woff2");
@@ -12,13 +16,15 @@
 
 :root {
   --uu-paper: #f6f4ef;
-  --uu-ink: #16161a;
-  --uu-muted: #6b6a66;
+  --uu-ink: #1d1b18;
+  --uu-muted: #77736b;
   --uu-line: #d9d5cc;
-  --uu-accent: #c2410c;
-  --uu-hover: rgba(22, 22, 26, 0.035);
-  --uu-font-display: "Iowan Old Style", "Palatino Linotype", Palatino, ui-serif, Georgia, serif;
-  --uu-font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --uu-accent: #a8493d;
+  --uu-accent-dark: #8e3b30;
+  --uu-hover: rgba(29, 27, 24, 0.035);
+  --uu-font-type: "Courier Prime", "Courier New", Courier, monospace;
+  --uu-font-display: var(--uu-font-type);
+  --uu-font-body: var(--uu-font-type);
   --uu-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --uu-font-title: "uu Typewriter", "Courier New", Courier, monospace;
   --uu-pad: clamp(1.25rem, 6vw, 5rem);
@@ -40,11 +46,12 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --uu-paper: #121214;
-    --uu-ink: #ecebe6;
-    --uu-muted: #9a9892;
-    --uu-line: #2c2c30;
-    --uu-accent: #fb923c;
+    --uu-paper: #151821;
+    --uu-ink: #e9e5da;
+    --uu-muted: #8f8b82;
+    --uu-line: #2e323d;
+    --uu-accent: #d8735f;
+    --uu-accent-dark: #c4604d;
     --uu-hover: rgba(236, 235, 230, 0.035);
     --panel-2: rgba(236, 235, 230, 0.06);
     --ok: #6fcf97;
@@ -80,7 +87,8 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
   cursor: pointer; white-space: nowrap; font-size: .95rem;
 }
 .btn:hover { border-color: var(--text); }
-.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.primary { background: var(--uu-accent); color: var(--uu-paper); border-color: var(--uu-accent); }
+.btn.primary:hover { background: var(--uu-accent-dark); border-color: var(--uu-accent-dark); }
 .btn:disabled { opacity: .6; }
 .icon {
   width: 44px; height: 44px; display: inline-grid; place-items: center; border-radius: var(--radius);
@@ -99,13 +107,27 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* ---------- library: a unionunion page ---------- */
-.lib { width: 100%; max-width: 46rem; padding: max(var(--uu-pad), env(safe-area-inset-top)) var(--uu-pad) var(--uu-pad); }
-.lib-top { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin: -10px -10px 0 0; }
-.wordmark {
-  font-family: var(--uu-font-title); font-weight: normal; font-size: clamp(3rem, 13vw, 7.5rem);
-  line-height: .92; letter-spacing: -.02em; margin: 0;
+.lib { width: 100%; max-width: 44rem; margin-inline: auto; padding: max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-top)) var(--uu-pad) var(--uu-pad); }
+/* folio header: the masthead is the nav, the title is closed by a double rule (as in unionunion.org/brand/base.css) */
+.uu-head { text-align: center; }
+.uu-head::after { content: ""; display: block; height: 5px; margin-top: 1.1rem; border-top: 2px solid var(--uu-ink); border-bottom: 1px solid var(--uu-ink); }
+.masthead {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1.25rem; text-align: left;
+  padding: .4rem 0 .35rem; border-top: 1px solid var(--uu-ink); border-bottom: 1px solid var(--uu-line);
+  font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: var(--uu-muted);
 }
-.lib-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: clamp(1.75rem, 5vh, 3rem) 0 clamp(1.5rem, 4vh, 2.5rem); }
+.masthead a { text-decoration: none; color: inherit; white-space: nowrap; }
+.masthead a:hover { color: var(--uu-accent); }
+.masthead a[aria-current="page"] { color: var(--uu-ink); text-decoration: underline; text-underline-offset: .35em; }
+.masthead .crumbs a:last-child { color: var(--uu-ink); }
+.masthead .sep { margin: 0 .4em; opacity: .6; }
+.masthead ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.1rem; overflow-x: auto; scrollbar-width: none; }
+.wordmark {
+  font-family: var(--uu-font-title); font-weight: normal; font-size: clamp(2.1rem, 9vw, 4.6rem);
+  line-height: 1.02; letter-spacing: -.015em; margin: .45em 0 0;
+}
+.lib-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 1.5rem 0 1.25rem; }
+.lib-actions .spacer { flex: 1; }
 .lib-list { border-top: 1px solid var(--line); }
 .empty { color: var(--muted); padding: 1.5rem 0; }
 .card {
@@ -131,7 +153,9 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .more .menu button { background: none; border: 0; text-align: left; padding: 10px 12px; border-radius: 3px; cursor: pointer; }
 .more .menu button:hover { background: var(--panel-2); }
 .danger { color: var(--danger); }
-footer.lib-foot { margin-top: 4rem; font: .8rem var(--uu-font-mono); color: var(--muted); }
+footer.lib-foot { margin-top: 3.5rem; display: flex; align-items: center; gap: .6rem; font-size: .78rem; color: var(--muted); }
+footer.lib-foot::before { content: ""; width: 18px; height: 18px; background: var(--uu-accent); -webkit-mask: url("./seal.svg") center / contain no-repeat; mask: url("./seal.svg") center / contain no-repeat; }
+@media (max-width: 34rem) { .masthead { flex-wrap: wrap; row-gap: .15rem; } .masthead ul { flex-basis: 100%; flex-wrap: wrap; row-gap: .1rem; overflow: visible; } }
 @media (max-width: 520px) {
   .card { flex-wrap: wrap; padding: .9rem .25rem; }
   .card-actions { width: 100%; justify-content: space-between; }
