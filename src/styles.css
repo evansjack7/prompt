@@ -108,23 +108,12 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 
 /* ---------- library: a unionunion page ---------- */
 .lib { width: 100%; max-width: 44rem; margin-inline: auto; padding: max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-top)) var(--uu-pad) var(--uu-pad); }
-/* folio header: the masthead is the nav, the title is closed by a double rule (as in unionunion.org/brand/base.css) */
-.uu-head { text-align: center; }
-.uu-head::after { content: ""; display: block; height: 5px; margin-top: 1.1rem; border-top: 2px solid var(--uu-ink); border-bottom: 1px solid var(--uu-ink); }
-.masthead {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 1.25rem; text-align: left;
-  padding: .4rem 0 .35rem; border-top: 1px solid var(--uu-ink); border-bottom: 1px solid var(--uu-line);
-  font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: var(--uu-muted);
-}
-.masthead a { text-decoration: none; color: inherit; white-space: nowrap; }
-.masthead a:hover { color: var(--uu-accent); }
-.masthead a[aria-current="page"] { color: var(--uu-ink); text-decoration: underline; text-underline-offset: .35em; }
-.masthead .crumbs a:last-child { color: var(--uu-ink); }
-.masthead .sep { margin: 0 .4em; opacity: .6; }
-.masthead ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.1rem; overflow-x: auto; scrollbar-width: none; }
+/* typed-page header: the title, closed by a single rule (as in unionunion.org/brand/base.css) */
+.uu-head { margin-bottom: .25rem; }
+.uu-head::after { content: ""; display: block; margin-top: 1.25rem; border-top: 1px solid var(--uu-ink); }
 .wordmark {
-  font-family: var(--uu-font-title); font-weight: normal; font-size: clamp(2.1rem, 9vw, 4.6rem);
-  line-height: 1.02; letter-spacing: -.015em; margin: .45em 0 0;
+  font-family: var(--uu-font-title); font-weight: normal; font-size: clamp(2.6rem, 10vw, 5rem);
+  line-height: .98; letter-spacing: -.015em; margin: 0;
 }
 .lib-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 1.5rem 0 1.25rem; }
 .lib-actions .spacer { flex: 1; }
@@ -155,7 +144,6 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .danger { color: var(--danger); }
 footer.lib-foot { margin-top: 3.5rem; display: flex; align-items: center; gap: .6rem; font-size: .78rem; color: var(--muted); }
 footer.lib-foot::before { content: ""; width: 18px; height: 18px; background: var(--uu-accent); -webkit-mask: url("./seal.svg") center / contain no-repeat; mask: url("./seal.svg") center / contain no-repeat; }
-@media (max-width: 34rem) { .masthead { flex-wrap: wrap; row-gap: .15rem; } .masthead ul { flex-basis: 100%; flex-wrap: wrap; row-gap: .1rem; overflow: visible; } }
 @media (max-width: 520px) {
   .card { flex-wrap: wrap; padding: .9rem .25rem; }
   .card-actions { width: 100%; justify-content: space-between; }
