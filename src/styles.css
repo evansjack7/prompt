@@ -3,6 +3,13 @@
    rather than linked, so the installed app keeps its look offline. Keep them
    in step with that file. The prompter itself keeps its own high-contrast
    themes: that's the tool, not the chrome. */
+/* the unionunion title face (copy of unionunion.org/brand/uu-typewriter.woff2, bundled so it works offline) */
+@font-face {
+  font-family: "uu Typewriter";
+  src: url("./uu-typewriter.woff2") format("woff2");
+  font-display: swap;
+}
+
 :root {
   --uu-paper: #f6f4ef;
   --uu-ink: #16161a;
@@ -13,6 +20,7 @@
   --uu-font-display: "Iowan Old Style", "Palatino Linotype", Palatino, ui-serif, Georgia, serif;
   --uu-font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --uu-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --uu-font-title: "uu Typewriter", "Courier New", Courier, monospace;
   --uu-pad: clamp(1.25rem, 6vw, 5rem);
   --uu-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
@@ -94,7 +102,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .lib { width: 100%; max-width: 46rem; padding: max(var(--uu-pad), env(safe-area-inset-top)) var(--uu-pad) var(--uu-pad); }
 .lib-top { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin: -10px -10px 0 0; }
 .wordmark {
-  font-family: var(--uu-font-display); font-weight: normal; font-size: clamp(3rem, 13vw, 7.5rem);
+  font-family: var(--uu-font-title); font-weight: normal; font-size: clamp(3rem, 13vw, 7.5rem);
   line-height: .92; letter-spacing: -.02em; margin: 0;
 }
 .lib-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: clamp(1.75rem, 5vh, 3rem) 0 clamp(1.5rem, 4vh, 2.5rem); }

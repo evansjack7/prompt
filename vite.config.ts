@@ -35,7 +35,7 @@ export default defineConfig({
       workbox: {
         // vosk-browser bundles its WebAssembly (~6 MB) — precache it so offline works
         maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
-        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,woff2}'],
         navigateFallback: 'index.html',
         runtimeCaching: [
           {
